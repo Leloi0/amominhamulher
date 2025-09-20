@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuzinho terça?</title>
+<style>
+  body {
+    background: linear-gradient(180deg, #ff69b4, #ff1493);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    position: relative;
+    width: 400px;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  h1 { margin: 10px 0; }
+  .emoji { font-size: 50px; }
+
+  .btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.15s;
+  }
+
+  .btn:active { transform: scale(0.95); }
+
+  .btn-yes {
+    background: linear-gradient(90deg,#34d399,#10b981);
+    color: #052018;
+  }
+
+  .btn-no {
+    background: linear-gradient(90deg,#ef4444,#f97316);
+    color: white;
+    position: relative;
+  }
+
+  .result {
+    margin-top: 20px;
+    font-size: 20px;
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="emoji">😈</div>
+  <h1>Cuzinho terça? 🍑</h1>
+
+  <div style="display:flex; justify-content:center; gap:20px;">
+    <button id="yesBtn" class="btn btn-yes">SIM ✨</button>
+    <button id="noBtn" class="btn btn-no">NÃO ❌</button>
+  </div>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+const card = document.querySelector(".card");
+
+// SIM -> mostra mensagem e cria coração
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  result.textContent = "Ebaaaa 🎉";
+
+  // cria 10 corações flutuantes
+  for(let i=0; i<10; i++){
+    createHeart();
+  }
+});
+
+// NÃO -> teleporta para lugar aleatório
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  const maxX = card.clientWidth - noBtn.offsetWidth - 20;
+  const maxY = card.clientHeight - noBtn.offsetHeight - 20;
+  const randX = Math.floor(Math.random() * maxX);
+  const randY = Math.floor(Math.random() * maxY);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = randX + "px";
+  noBtn.style.top = randY + "px";
+});
+
+// Função para criar corações contínuos
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * (card.clientWidth - 24) + 'px';
+  heart.style.top = card.clientHeight - 40 + 'px';
+  card.appendChild(heart);
+  setTimeout(()=> heart.remove(), 3000);
+}
+
+// Cria corações contínuos a cada 500ms
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
